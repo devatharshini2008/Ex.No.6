@@ -27,39 +27,77 @@ Deliverable
 
 Code quality analysis.
 # Conclusion:
-# Program:
+# Python Program:
 ~~~
-from nltk.sentiment import SentimentIntensityAnalyzer
-import nltk
+def factorial(n):
+    if n < 0:
+        return "Invalid input"
+    result = 1
+    for i in range(1, n + 1):
+        result *= i
+    return result
 
-nltk.download('vader_lexicon')
+num = int(input("Enter a number: "))
+print("Factorial:", factorial(num))
+~~~
+# C Program
+~~~
+#include <stdio.h>
 
-# Simulated AI-generated text
-generated_text = input()
+int main() {
+    int n, i;
+    unsigned long long fact = 1;
 
-print("Generated Review:\n")
-print(generated_text)
+    printf("Enter a number: ");
+    scanf("%d", &n);
 
-# Sentiment analysis
-sia = SentimentIntensityAnalyzer()
-sentiment = sia.polarity_scores(generated_text)
+    if (n < 0) {
+        printf("Invalid input");
+    } else {
+        for (i = 1; i <= n; i++) {
+            fact *= i;
+        }
+        printf("Factorial: %llu", fact);
+    }
 
-print("\nSentiment Analysis:")
-print(sentiment)
+    return 0;
+}
+~~~
+# Java Program
+~~~
+import java.util.Scanner;
 
-# Insight generation
-if sentiment['compound'] > 0:
-    print("\nInsight: The review is positive and suitable for marketing promotion.")
-else:
-    print("\nInsight: The review tone is neutral or negative.")
+public class Factorial {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int n = sc.nextInt();
+
+        long fact = 1;
+
+        if (n < 0) {
+            System.out.println("Invalid input");
+        } else {
+            for (int i = 1; i <= n; i++) {
+                fact *= i;
+            }
+            System.out.println("Factorial: " + fact);
+        }
+
+        sc.close();
+    }
+}
 ~~~
 # Output:
 
-Positive input
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/1aa4146d-2ee6-4029-a735-5ec080c9c164" />
+
+## Positive input
 
 This smartphone offers outstanding battery life and an intelligent AI camera that captures stunning photos.
 
-Generated Review:
+## Generated Review:
 
 This smartphone offers outstanding battery life and an intelligent AI camera that captures stunning photos.
 
@@ -67,11 +105,11 @@ Sentiment Analysis: {'neg': 0.0, 'neu': 0.556, 'pos': 0.444, 'compound': 0.8625}
 
 Insight: The review is positive and suitable for marketing promotion.
 
-Negative input
+## Negative input
 
 This smartphone offers bad battery life condition and not an intelligent AI camera that captures photos.
 
-Generated Review:
+## Generated Review:
 
 This smartphone offers bad battery life condition and not an intelligent AI camera that captures photos.
 
